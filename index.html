@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synthwave Horizon - 3D Cyber Driving</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Start Screen Overlay -->
+  <div id="startOverlay">
+    <div class="start-content">
+      <div class="logo-area">
+        <h1 class="neon-title" data-text="SYNTHWAVE">SYNTHWAVE</h1>
+        <h2 class="neon-subtitle" data-text="HORIZON">HORIZON</h2>
+      </div>
+
+      <div class="panel selection-panel">
+        <h3>CHOOSE YOUR VEHICLE STYLE</h3>
+        <div class="color-picker">
+          <button class="color-btn active" data-color="pink" style="--theme-color: #ff007f; --theme-glow: rgba(255, 0, 127, 0.4)">
+            <span class="dot"></span> PINK NEON
+          </button>
+          <button class="color-btn" data-color="cyan" style="--theme-color: #00f3ff; --theme-glow: rgba(0, 243, 255, 0.4)">
+            <span class="dot"></span> CYAN GLITCH
+          </button>
+          <button class="color-btn" data-color="yellow" style="--theme-color: #ffea00; --theme-glow: rgba(255, 234, 0, 0.4)">
+            <span class="dot"></span> ACID LASER
+          </button>
+        </div>
+      </div>
+
+      <div class="panel controls-panel">
+        <h3>COCKPIT INSTRUCTIONS</h3>
+        <div class="grid-controls">
+          <div class="control-item"><kbd>W</kbd> / <kbd>&uarr;</kbd> <span>ACCELERATE</span></div>
+          <div class="control-item"><kbd>S</kbd> / <kbd>&darr;</kbd> <span>REVERSE / BRAKE</span></div>
+          <div class="control-item"><kbd>A</kbd> / <kbd>&larr;</kbd> <span>STEER LEFT</span></div>
+          <div class="control-item"><kbd>D</kbd> / <kbd>&rarr;</kbd> <span>STEER RIGHT</span></div>
+          <div class="control-item"><kbd>SHIFT</kbd> <span>NITRO BOOST</span></div>
+          <div class="control-item"><kbd>R</kbd> <span>RESET VEHICLE</span></div>
+        </div>
+      </div>
+
+      <button id="startButton">IGNITE ENGINE</button>
+    </div>
+  </div>
+
+  <!-- HUD Dashboard -->
+  <div id="hud" class="hidden">
+    <!-- Left Dashboard - Speedometer -->
+    <div class="dashboard-panel speedo-panel">
+      <div class="speedo-container">
+        <svg class="speed-gauge" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="gaugeGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00f3ff" />
+              <stop offset="100%" id="gradientEnd" stop-color="#ff007f" />
+            </linearGradient>
+          </defs>
+          <!-- Background track -->
+          <path class="gauge-bg" d="M 20 80 A 40 40 0 1 1 80 80" />
+          <!-- Active fill -->
+          <path class="gauge-fill" id="speedGaugeFill" d="M 20 80 A 40 40 0 1 1 80 80" stroke-dasharray="188.5" stroke-dashoffset="188.5" />
+        </svg>
+        <div class="speed-numbers">
+          <span id="speedValue">0</span>
+          <span id="speedUnit">KM/H</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Dashboard - Stats & Boost -->
+    <div class="dashboard-panel stats-panel">
+      <div class="hud-row">
+        <div class="hud-stat">
+          <span class="label">SCORE</span>
+          <span class="value" id="scoreValue">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="label">CRYSTALS</span>
+          <span class="value" id="crystalValue">0/30</span>
+        </div>
+      </div>
+
+      <div class="boost-module">
+        <div class="boost-header">
+          <span>NITRO PROPULSION</span>
+          <span id="boostPercent">100%</span>
+        </div>
+        <div class="boost-meter">
+          <div id="boostFill" class="boost-fill" style="width: 100%;"></div>
+        </div>
+        <div class="boost-footer">HOLD SHIFT FOR NITRO BURN</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Controls -->
+  <div id="audioControl">
+    <button id="audioBtn" class="sound-on" title="Toggle audio hum">
+      <svg id="audioIcon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path class="speaker-wave-1" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Reset Prompt -->
+  <div id="resetPrompt" class="hidden">
+    PRESS <kbd>R</kbd> TO RESPAWN
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
